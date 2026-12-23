@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品集 — 产品渲染 · 3C电子数码 · 三维视觉</title>
+  <meta name="description" content="产品渲染、3C电子数码、品牌平面KV、汽车视觉CGI与三维动态视频作品集。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Silky Darkroom Optical Light-Field Background -->
+  <canvas id="studio-bg-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Optical Cursor (Desktop pointer only) -->
+  <div class="gallery-cursor" id="gallery-cursor" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label">展开</span>
+  </div>
+
+  <!-- Weightless Minimal Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" id="brand-home">
+        <span class="brand-accent-bar" aria-hidden="true"></span>
+        <span class="brand-cn">陈星灿</span>
+        <span class="brand-en">CHEN XINGCAN</span>
+      </a>
+
+      <nav class="filter-nav" id="cat-tabs" aria-label="作品分类">
+        <button type="button" class="filter-link active" data-cat="all">全部作品</button>
+        <button type="button" class="filter-link" data-cat="motion">动态视频</button>
+        <button type="button" class="filter-link" data-cat="product-3c">3C电子数码</button>
+        <button type="button" class="filter-link" data-cat="brand-kv">品牌平面</button>
+        <button type="button" class="filter-link" data-cat="automotive">汽车视觉</button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="分类菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Category Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="mobile-cat-btn active" data-cat="all">全部作品</button>
+    <button type="button" class="mobile-cat-btn" data-cat="motion">动态视频</button>
+    <button type="button" class="mobile-cat-btn" data-cat="product-3c">3C电子数码</button>
+    <button type="button" class="mobile-cat-btn" data-cat="brand-kv">品牌平面 KV</button>
+    <button type="button" class="mobile-cat-btn" data-cat="automotive">汽车视觉 CGI</button>
+  </div>
+
+  <main id="top">
+    <!-- EDGE-TO-EDGE CINEMATIC OPENING STAGE (PURE VISUAL IMPACT) -->
+    <section class="opening-stage" id="opening-stage">
+      <div class="container">
+        <div class="hero-canvas flow-border" id="hero-canvas" data-cursor="展开">
+          <div class="hero-slides" id="hero-slides"></div>
+          <div class="hero-gradient-veil" aria-hidden="true"></div>
+
+          <div class="hero-overlay">
+            <div class="hero-caption">
+              <span class="hero-eyebrow" id="hero-eyebrow">3D PRODUCT VISUALIZATION // CGI ARCHIVE</span>
+              <h1 class="hero-headline" id="hero-headline">作品集</h1>
+              <div class="hero-cyber-line" aria-hidden="true"></div>
+              <p class="hero-sub" id="hero-sub">产品渲染 · 3C电子数码 · 品牌平面 · 汽车视觉 · 三维动态</p>
+            </div>
+
+            <div class="hero-controls">
+              <div class="hero-current-meta">
+                <span id="hero-work-name"></span>
+              </div>
+              <div class="hero-progress-dots" id="hero-dots" aria-label="切换封面作品"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-SERIES WHISPER BAR (Shows quietly when filtering or browsing) -->
+    <section class="works-wrapper" id="works">
+      <div class="container">
+        <div class="subfilter-shell acrylic-panel" id="subfilter-shell">
+          <div class="subfilter-row">
+            <button type="button" class="subfilter-nav-btn" id="subfilter-prev" aria-label="向左滑动专题">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12.5 5l-5 5 5 5"/></svg>
+            </button>
+            <div class="subfilter-bar" id="series-chip-bar" aria-label="系列快速定位"></div>
+            <button type="button" class="subfilter-nav-btn" id="subfilter-next" aria-label="向右滑动专题">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7.5 5l5 5-5 5"/></svg>
+            </button>
+          </div>
+          <div class="subfilter-rail-wrap" id="subfilter-rail-wrap">
+            <div class="subfilter-rail-track" id="subfilter-rail-track" role="slider" aria-label="左右滑动专题导航" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="subfilter-rail-thumb" id="subfilter-rail-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DYNAMIC MOTION FILMS CHAPTER (Shown on 'all' or 'motion') -->
+        <div class="motion-chapter acrylic-panel flow-border" id="motion-chapter">
+          <div class="chapter-header">
+            <div class="chapter-title-wrap">
+              <h2 class="chapter-title">三维动态与可视化影像</h2>
+              <span class="chapter-en">MOTION &amp; 3D FILMS</span>
+            </div>
+            <span class="chapter-count" id="motion-count">04</span>
+          </div>
+          <div class="motion-grid" id="cinema-grid"></div>
+        </div>
+
+        <!-- STILLS EXHIBITION STAGE (Series Chapters OR Seamless Masonry Wall) -->
+        <div class="stills-stage" id="gallery-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WHISPER-QUIET FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-sign">作品集 <span>PRODUCT CGI · 3C DIGITAL · MOTION</span></span>
+      <button type="button" class="footer-top-btn" id="back-to-top">返回顶部</button>
+    </div>
+  </footer>
+
+  <!-- SILKY FLIP-EXPANDING FULLSCREEN IMAGE VIEWER -->
+  <div class="viewer" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="viewer-backdrop" id="lightbox-backdrop"></div>
+    <div class="viewer-chrome" id="lb-chrome">
+      <div class="viewer-top">
+        <div class="viewer-titles">
+          <span class="viewer-series" id="lb-series"></span>
+          <strong class="viewer-name" id="lb-title"></strong>
+        </div>
+        <div class="viewer-actions">
+          <span class="viewer-counter" id="lb-counter">01 / 08</span>
+          <button type="button" class="viewer-btn" id="lb-zoom-btn" aria-label="缩放">100%</button>
+          <button type="button" class="viewer-btn viewer-close" id="lb-close" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="viewer-stage" id="lb-stage">
+        <button type="button" class="viewer-arrow viewer-prev" id="lb-prev" aria-label="上一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="viewer-viewport" id="lb-img-viewport">
+          <img id="lb-img" alt="" draggable="false" />
+        </div>
+
+        <button type="button" class="viewer-arrow viewer-next" id="lb-next" aria-label="下一张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="viewer-bottom">
+        <div class="viewer-filmstrip" id="lb-filmstrip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SILKY EXPANDING CINEMA THEATER (4 VIDEOS WITH GLIDE SWITCHING) -->
+  <div class="cinema-viewer" id="cinema-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="viewer-backdrop" id="cinema-modal-backdrop"></div>
+    <div class="cinema-shell" id="cinema-shell">
+      <div class="cinema-top">
+        <div class="viewer-titles">
+          <span class="viewer-series" id="cm-cat"></span>
+          <strong class="viewer-name" id="cm-title"></strong>
+        </div>
+        <div class="viewer-actions">
+          <span class="viewer-counter" id="cm-counter">01 / 04</span>
+          <button type="button" class="viewer-btn cm-sound-btn" id="cm-sound-btn" aria-label="切换静音">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9 9 0 0 1 0 13"/></svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            <span id="cm-sound-label">声音已开</span>
+          </button>
+          <button type="button" class="viewer-btn viewer-close" id="cm-close" aria-label="关闭影院">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cinema-stage">
+        <button type="button" class="viewer-arrow viewer-prev" id="cm-prev" aria-label="上一部影片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="cinema-video-box" id="cm-video-box">
+          <video id="cm-video" controls playsinline preload="auto"></video>
+        </div>
+
+        <button type="button" class="viewer-arrow viewer-next" id="cm-next" aria-label="下一部影片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="cinema-rail" id="cm-switcher"></div>
+    </div>
+  </div>
+
+  <!-- FLIP Flying Transition Layer -->
+  <div class="flip-layer" id="flip-layer" aria-hidden="true"></div>
+
+  <script src="assets/portfolio-data.js"></script>
+  <script defer src="js/bg-canvas.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
